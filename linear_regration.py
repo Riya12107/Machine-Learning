@@ -1,19 +1,19 @@
 from sklearn.linear_model import LinearRegression
 import numpy as np
 
-# Input data
-X = np.array([[1], [2], [3], [4], [5]])
 
-# Actual output
-y = np.array([2, 4, 6, 8, 10])
+stud=int(input("enter attedence: "))
 
-# Create model
+attedence = np.array([[30], [40], [50], [60]])
+
+
+marks = np.array([25,35,45,55])
+
 model = LinearRegression()
 
-# Train model
-model.fit(X, y)
+model.fit(attedence,marks)
 
-# Predict for x = 6
-prediction = model.predict([[6]])
+prediction = model.predict([[stud]])
 
-print(prediction)
+with open ("students_marks.txt", "a") as f:
+    f. write (f"Attendence: {stud} , Marks: {prediction[0]}\n")
